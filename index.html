@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>서양미술사학회 참고문헌 변환기</title>
+<title>서양미술사학회 인용 변환기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 @font-face {
@@ -28,7 +28,7 @@
   --sidebar-width: 220px;
 
   --surface: #ffffff;
-  --surface-2: #F3F0E0;
+  --surface-2: #F0EDD8;
   --border: rgba(54,174,146,0.18);
   --border-strong: rgba(54,174,146,0.32);
 
@@ -65,11 +65,7 @@ html, body {
   line-height: 1.6;
 }
 
-/* ── 레이아웃 ── */
-.app {
-  display: flex;
-  min-height: 100vh;
-}
+.app { display: flex; min-height: 100vh; }
 
 /* ── 사이드바 ── */
 .sidebar {
@@ -96,7 +92,6 @@ html, body {
   font-weight: 500;
   color: var(--sidebar-text);
   line-height: 1.45;
-  letter-spacing: 0.01em;
 }
 
 .sidebar-logo-sub {
@@ -130,10 +125,7 @@ html, body {
   line-height: 1.35;
 }
 
-.sidebar-item:hover {
-  background: var(--sidebar-hover-bg);
-  color: var(--sidebar-text);
-}
+.sidebar-item:hover { background: var(--sidebar-hover-bg); color: var(--sidebar-text); }
 
 .sidebar-item.active {
   background: var(--sidebar-active-bg);
@@ -142,16 +134,54 @@ html, body {
   font-weight: 500;
 }
 
-.sidebar-item i {
-  font-size: 16px;
-  flex-shrink: 0;
-  opacity: 0.85;
-}
-
+.sidebar-item i { font-size: 16px; flex-shrink: 0; opacity: 0.85; }
 .sidebar-item.active i { opacity: 1; }
 
 /* ── 메인 ── */
 .main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ── 상단 탭바 ── */
+.top-tabbar {
+  display: flex;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0 2.75rem;
+}
+
+.top-tab {
+  font-family: var(--font);
+  font-size: 14px;
+  padding: 1rem 0.25rem;
+  margin-right: 2rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  transition: color 0.12s, border-color 0.12s;
+  user-select: none;
+}
+
+.top-tab:hover { color: var(--text-secondary); }
+
+.top-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent-mid);
+  font-weight: 500;
+}
+
+/* ── 콘텐츠 영역 ── */
+.content {
   flex: 1;
   padding: 2.5rem 2.75rem;
   max-width: 820px;
@@ -160,7 +190,7 @@ html, body {
 .panel { display: none; }
 .panel.visible { display: block; }
 
-/* ── 변환기 패널 ── */
+/* ── 타이포 ── */
 .page-title {
   font-size: 22px;
   font-weight: 500;
@@ -175,6 +205,7 @@ html, body {
   line-height: 1.65;
 }
 
+/* ── 유형 탭 ── */
 .type-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -194,10 +225,7 @@ html, body {
   transition: all 0.12s;
 }
 
-.type-btn:hover {
-  border-color: var(--accent-mid);
-  color: var(--accent);
-}
+.type-btn:hover { border-color: var(--accent-mid); color: var(--accent); }
 
 .type-btn.active {
   background: var(--accent-light);
@@ -206,7 +234,7 @@ html, body {
   font-weight: 500;
 }
 
-/* ── 필드 그리드 ── */
+/* ── 필드 ── */
 .field-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -215,18 +243,10 @@ html, body {
 }
 
 .field-full { grid-column: 1 / -1; }
-
 .field-group { display: flex; flex-direction: column; gap: 5px; }
 
-.field-label {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
-.field-label span {
-  font-size: 11px;
-  color: var(--text-muted);
-}
+.field-label { font-size: 12.5px; color: var(--text-secondary); }
+.field-label span { font-size: 11px; color: var(--text-muted); }
 
 .field-group input[type="text"],
 .field-group select {
@@ -300,11 +320,7 @@ html, body {
 
 .result-text em { font-style: italic; }
 
-.result-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
-}
+.result-actions { display: flex; gap: 8px; margin-top: 14px; }
 
 .action-btn {
   font-family: var(--font);
@@ -334,7 +350,7 @@ html, body {
   border-left: 2.5px solid var(--notice-border);
 }
 
-/* ── 양식 패널 공통 ── */
+/* ── 양식 패널 ── */
 .format-title {
   font-size: 19px;
   font-weight: 500;
@@ -397,26 +413,20 @@ html, body {
 @media (max-width: 700px) {
   .app { flex-direction: column; }
   .sidebar {
-    width: 100%;
-    height: auto;
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding: 1rem;
-    gap: 4px;
+    width: 100%; height: auto; position: static;
+    flex-direction: row; flex-wrap: wrap; padding: 1rem; gap: 4px;
   }
   .sidebar-logo { display: none; }
   .sidebar-section-label { display: none; }
   .sidebar-item { border-left: none; border-radius: var(--radius-sm); padding: 5px 10px; font-size: 12.5px; }
   .sidebar-item.active { border-left: none; background: rgba(255,255,255,0.25); }
-  .main { padding: 1.5rem 1.25rem; }
+  .top-tabbar { padding: 0 1.25rem; }
+  .content { padding: 1.5rem 1.25rem; }
   .field-grid { grid-template-columns: 1fr; }
   .field-full { grid-column: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -426,330 +436,336 @@ html, body {
 <!-- ── 사이드바 ── -->
 <nav class="sidebar" aria-label="패널 탐색">
   <div class="sidebar-logo">
-    <div class="sidebar-logo-title">서양미술사학회<br>참고문헌 변환기</div>
+    <div class="sidebar-logo-title">서양미술사학회<br>인용 변환기</div>
     <div class="sidebar-logo-sub">AWAH Citation Formatter</div>
   </div>
 
   <div class="sidebar-group">
     <div class="sidebar-section-label">변환기</div>
-    <div class="sidebar-item active" data-panel="converter" onclick="showPanel('converter')" role="button" tabindex="0">
-      <i class="ti ti-wand" aria-hidden="true"></i> 자동 변환
+    <div class="sidebar-item active" data-panel="ref-converter" onclick="showPanel('ref-converter')" role="button" tabindex="0">
+      <i class="ti ti-wand" aria-hidden="true"></i> 참고문헌 생성
+    </div>
+    <div class="sidebar-item" data-panel="fn-converter" onclick="showPanel('fn-converter')" role="button" tabindex="0">
+      <i class="ti ti-pencil" aria-hidden="true"></i> 각주 생성
     </div>
   </div>
 
   <div class="sidebar-group">
-    <div class="sidebar-section-label">양식 보기</div>
-    <div class="sidebar-item" data-panel="monograph" onclick="showPanel('monograph')" role="button" tabindex="0">
+    <div class="sidebar-section-label" id="sidebar-format-label">참고문헌 양식</div>
+    <div class="sidebar-item" data-panel="ref-monograph" onclick="showPanel('ref-monograph')" role="button" tabindex="0">
       <i class="ti ti-book" aria-hidden="true"></i> 단행본
     </div>
-    <div class="sidebar-item" data-panel="article" onclick="showPanel('article')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-article" onclick="showPanel('ref-article')" role="button" tabindex="0">
       <i class="ti ti-file-text" aria-hidden="true"></i> 학술논문
     </div>
-    <div class="sidebar-item" data-panel="chapter" onclick="showPanel('chapter')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-chapter" onclick="showPanel('ref-chapter')" role="button" tabindex="0">
       <i class="ti ti-layout-columns" aria-hidden="true"></i> 편저 수록 논문
     </div>
-    <div class="sidebar-item" data-panel="translation" onclick="showPanel('translation')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-translation" onclick="showPanel('ref-translation')" role="button" tabindex="0">
       <i class="ti ti-language" aria-hidden="true"></i> 번역서
     </div>
-    <div class="sidebar-item" data-panel="thesis" onclick="showPanel('thesis')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-thesis" onclick="showPanel('ref-thesis')" role="button" tabindex="0">
       <i class="ti ti-school" aria-hidden="true"></i> 학위논문
     </div>
-    <div class="sidebar-item" data-panel="newspaper" onclick="showPanel('newspaper')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-newspaper" onclick="showPanel('ref-newspaper')" role="button" tabindex="0">
       <i class="ti ti-news" aria-hidden="true"></i> 잡지·신문
     </div>
-    <div class="sidebar-item" data-panel="online" onclick="showPanel('online')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-online" onclick="showPanel('ref-online')" role="button" tabindex="0">
       <i class="ti ti-world" aria-hidden="true"></i> 온라인 자료
     </div>
-    <div class="sidebar-item" data-panel="archive" onclick="showPanel('archive')" role="button" tabindex="0">
+    <div class="sidebar-item" data-panel="ref-archive" onclick="showPanel('ref-archive')" role="button" tabindex="0">
       <i class="ti ti-archive" aria-hidden="true"></i> 아카이브
     </div>
   </div>
 </nav>
 
 <!-- ── 메인 ── -->
-<main class="main">
+<div class="main">
 
-<!-- 자동 변환 -->
-<section id="panel-converter" class="panel visible">
-  <h1 class="page-title">참고문헌 자동 변환</h1>
-  <p class="page-sub">참고문헌 정보를 입력하면 서양미술사학회 논문작성양식에 맞게 변환해 드립니다.<br>문헌 유형을 선택한 뒤, 알고 있는 정보를 입력하세요.</p>
+<!-- 상단 탭바 -->
+<div class="top-tabbar" role="tablist">
+  <button class="top-tab active" id="toptab-ref" onclick="switchTopTab('ref')" role="tab">참고문헌</button>
+  <button class="top-tab" id="toptab-fn" onclick="switchTopTab('fn')" role="tab">각주</button>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════
+     참고문헌 탭 패널들
+════════════════════════════════════ -->
+
+<!-- 참고문헌 변환기 -->
+<section id="panel-ref-converter" class="panel visible">
+  <h1 class="page-title">참고문헌 생성</h1>
+  <p class="page-sub">정보를 입력하면 서양미술사학회 참고문헌 양식에 맞게 변환해 드립니다.<br>문헌 유형을 선택한 뒤 알고 있는 정보를 입력하세요.</p>
 
   <div class="type-tabs" role="tablist">
-    <button class="type-btn active" onclick="selectType(this,'monograph')" role="tab">단행본</button>
-    <button class="type-btn" onclick="selectType(this,'article')" role="tab">학술논문</button>
-    <button class="type-btn" onclick="selectType(this,'chapter')" role="tab">편저 수록 논문</button>
-    <button class="type-btn" onclick="selectType(this,'translation')" role="tab">번역서</button>
-    <button class="type-btn" onclick="selectType(this,'thesis')" role="tab">학위논문</button>
-    <button class="type-btn" onclick="selectType(this,'newspaper')" role="tab">잡지·신문</button>
-    <button class="type-btn" onclick="selectType(this,'online')" role="tab">온라인 자료</button>
+    <button class="type-btn active" onclick="selectType(this,'ref','monograph')" role="tab">단행본</button>
+    <button class="type-btn" onclick="selectType(this,'ref','article')" role="tab">학술논문</button>
+    <button class="type-btn" onclick="selectType(this,'ref','chapter')" role="tab">편저 수록 논문</button>
+    <button class="type-btn" onclick="selectType(this,'ref','translation')" role="tab">번역서</button>
+    <button class="type-btn" onclick="selectType(this,'ref','thesis')" role="tab">학위논문</button>
+    <button class="type-btn" onclick="selectType(this,'ref','newspaper')" role="tab">잡지·신문</button>
+    <button class="type-btn" onclick="selectType(this,'ref','online')" role="tab">온라인 자료</button>
   </div>
 
   <!-- 단행본 -->
-  <div id="fields-monograph">
+  <div id="ref-fields-monograph">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="m-author">저자명 <span>(영문: 성, 이름 순)</span></label>
-        <input type="text" id="m-author" placeholder="예) 김희영 / Panofsky, Erwin">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="m-title">서명</label>
-        <input type="text" id="m-title" placeholder="예) 블랙마운틴 칼리지">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="m-city">출판도시 <span>(서구 서적만)</span></label>
-        <input type="text" id="m-city" placeholder="예) New Haven and London">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="m-publisher">출판사</label>
-        <input type="text" id="m-publisher" placeholder="예) 사회평론아카데미">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="m-year">출판연도</label>
-        <input type="text" id="m-year" placeholder="예) 2020">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="m-lang">언어</label>
-        <select id="m-lang">
-          <option value="ko">한·중·일</option>
-          <option value="en">서구 언어 (영·불·독 등)</option>
-        </select>
+      <div class="field-group"><label class="field-label" for="rm-author">저자명 <span>(영문: 성, 이름 순)</span></label><input type="text" id="rm-author" placeholder="예) 김희영 / Panofsky, Erwin"></div>
+      <div class="field-group"><label class="field-label" for="rm-title">제목</label><input type="text" id="rm-title" placeholder="예) 블랙마운틴 칼리지"></div>
+      <div class="field-group"><label class="field-label" for="rm-city">출판도시 <span>(서구 서적만)</span></label><input type="text" id="rm-city" placeholder="예) New Haven and London"></div>
+      <div class="field-group"><label class="field-label" for="rm-publisher">출판사</label><input type="text" id="rm-publisher" placeholder="예) 사회평론아카데미"></div>
+      <div class="field-group"><label class="field-label" for="rm-year">출판연도</label><input type="text" id="rm-year" placeholder="예) 2020"></div>
+      <div class="field-group"><label class="field-label" for="rm-lang">언어</label>
+        <select id="rm-lang"><option value="ko">한·중·일</option><option value="en">서구 언어</option></select>
       </div>
     </div>
   </div>
 
   <!-- 학술논문 -->
-  <div id="fields-article" style="display:none">
+  <div id="ref-fields-article" style="display:none">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="a-author">저자명</label>
-        <input type="text" id="a-author" placeholder="예) 송혜영 / Lincoln, Evelyn">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="a-title">논문제목</label>
-        <input type="text" id="a-title" placeholder="예) 19세기 프랑스 회화: 반연극성과 관람자">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="a-journal">학술지명</label>
-        <input type="text" id="a-journal" placeholder="예) 서양미술사학회논문집 / Art History">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="a-vol">권:호</label>
-        <input type="text" id="a-vol" placeholder="예) 20 / 16:1">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="a-year">출판연도 <span>(영문은 월 포함 가능)</span></label>
-        <input type="text" id="a-year" placeholder="예) 2003 / March 1993">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="a-pages">페이지</label>
-        <input type="text" id="a-pages" placeholder="예) 207-32">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="a-lang">언어</label>
-        <select id="a-lang">
-          <option value="ko">한·중·일</option>
-          <option value="en">서구 언어</option>
-        </select>
+      <div class="field-group"><label class="field-label" for="ra-author">저자명</label><input type="text" id="ra-author" placeholder="예) 송혜영 / Lincoln, Evelyn"></div>
+      <div class="field-group"><label class="field-label" for="ra-title">논문 제목</label><input type="text" id="ra-title" placeholder="예) 19세기 프랑스 회화: 반연극성과 관람자"></div>
+      <div class="field-group"><label class="field-label" for="ra-journal">학술지명</label><input type="text" id="ra-journal" placeholder="예) 서양미술사학회논문집 / Art History"></div>
+      <div class="field-group"><label class="field-label" for="ra-vol">권:호</label><input type="text" id="ra-vol" placeholder="예) 20 / 16:1"></div>
+      <div class="field-group"><label class="field-label" for="ra-year">출판연도 <span>(영문: 월 포함 가능)</span></label><input type="text" id="ra-year" placeholder="예) 2003 / March 1993"></div>
+      <div class="field-group"><label class="field-label" for="ra-pages">페이지</label><input type="text" id="ra-pages" placeholder="예) 207-32"></div>
+      <div class="field-group"><label class="field-label" for="ra-lang">언어</label>
+        <select id="ra-lang"><option value="ko">한·중·일</option><option value="en">서구 언어</option></select>
       </div>
     </div>
   </div>
 
   <!-- 편저 수록 논문 -->
-  <div id="fields-chapter" style="display:none">
+  <div id="ref-fields-chapter" style="display:none">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="ch-author">논문 저자명</label>
-        <input type="text" id="ch-author" placeholder="예) 진휘연 / Bourriaud, Nicolas">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-title">논문제목</label>
-        <input type="text" id="ch-title" placeholder="예) 바우하우스 여성 디자이너와 산업화">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-book">저서명</label>
-        <input type="text" id="ch-book" placeholder="예) 바우하우스 / Participation">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-editor">편저자명</label>
-        <input type="text" id="ch-editor" placeholder="예) 김종균 외 공저 / ed. Claire Bishop">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-pages">수록 페이지</label>
-        <input type="text" id="ch-pages" placeholder="예) 286-313">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-pub">출판사 <span>(서구: 도시: 출판사)</span></label>
-        <input type="text" id="ch-pub" placeholder="예) 안그라픽스 / London: Whitechapel">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-year">출판연도</label>
-        <input type="text" id="ch-year" placeholder="예) 2019 / 2006">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="ch-lang">언어</label>
-        <select id="ch-lang">
-          <option value="ko">한·중·일</option>
-          <option value="en">서구 언어</option>
-        </select>
+      <div class="field-group"><label class="field-label" for="rc-author">논문 저자명</label><input type="text" id="rc-author" placeholder="예) 진휘연 / Bourriaud, Nicolas"></div>
+      <div class="field-group"><label class="field-label" for="rc-title">논문 제목</label><input type="text" id="rc-title" placeholder="예) 바우하우스 여성 디자이너와 산업화"></div>
+      <div class="field-group"><label class="field-label" for="rc-book">저서 제목</label><input type="text" id="rc-book" placeholder="예) 바우하우스 / Participation"></div>
+      <div class="field-group"><label class="field-label" for="rc-editor">편저자명</label><input type="text" id="rc-editor" placeholder="예) 김종균 외 공저 / ed. Claire Bishop"></div>
+      <div class="field-group"><label class="field-label" for="rc-pages">수록 페이지</label><input type="text" id="rc-pages" placeholder="예) 286-313"></div>
+      <div class="field-group"><label class="field-label" for="rc-pub">출판사 <span>(서구: 도시: 출판사)</span></label><input type="text" id="rc-pub" placeholder="예) 안그라픽스 / London: Whitechapel"></div>
+      <div class="field-group"><label class="field-label" for="rc-year">출판연도</label><input type="text" id="rc-year" placeholder="예) 2019 / 2006"></div>
+      <div class="field-group"><label class="field-label" for="rc-lang">언어</label>
+        <select id="rc-lang"><option value="ko">한·중·일</option><option value="en">서구 언어</option></select>
       </div>
     </div>
   </div>
 
   <!-- 번역서 -->
-  <div id="fields-translation" style="display:none">
+  <div id="ref-fields-translation" style="display:none">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="tr-author">원저자명</label>
-        <input type="text" id="tr-author" placeholder="예) 케네스 프램튼 / Ranciere, Jacques">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="tr-title">번역서 제목</label>
-        <input type="text" id="tr-title" placeholder="예) 현대 건축: 비판적 역사">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="tr-translator">번역자명</label>
-        <input type="text" id="tr-translator" placeholder="예) 송미숙 / Steven Corcoran">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="tr-pub">출판사 <span>(서구: 도시: 출판사)</span></label>
-        <input type="text" id="tr-pub" placeholder="예) 마티 / Cambridge: Polity">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="tr-year">출판연도</label>
-        <input type="text" id="tr-year" placeholder="예) 2017 / 2009">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="tr-lang">유형</label>
-        <select id="tr-lang">
-          <option value="ko">한국어 번역서</option>
-          <option value="en">외국어 번역서</option>
-        </select>
+      <div class="field-group"><label class="field-label" for="rt-author">원저자명</label><input type="text" id="rt-author" placeholder="예) 케네스 프램튼 / Ranciere, Jacques"></div>
+      <div class="field-group"><label class="field-label" for="rt-title">번역서 제목</label><input type="text" id="rt-title" placeholder="예) 현대 건축: 비판적 역사"></div>
+      <div class="field-group"><label class="field-label" for="rt-translator">번역자명</label><input type="text" id="rt-translator" placeholder="예) 송미숙 / Steven Corcoran"></div>
+      <div class="field-group"><label class="field-label" for="rt-pub">출판사 <span>(서구: 도시: 출판사)</span></label><input type="text" id="rt-pub" placeholder="예) 마티 / Cambridge: Polity"></div>
+      <div class="field-group"><label class="field-label" for="rt-year">출판연도</label><input type="text" id="rt-year" placeholder="예) 2017 / 2009"></div>
+      <div class="field-group"><label class="field-label" for="rt-lang">유형</label>
+        <select id="rt-lang"><option value="ko">한국어 번역서</option><option value="en">외국어 번역서</option></select>
       </div>
     </div>
   </div>
 
   <!-- 학위논문 -->
-  <div id="fields-thesis" style="display:none">
+  <div id="ref-fields-thesis" style="display:none">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="th-author">저자명</label>
-        <input type="text" id="th-author" placeholder="예) 이은주 / Burditt, Rebecca">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="th-title">논문제목</label>
-        <input type="text" id="th-title" placeholder="예) 20세기 이전 미국 초상화에 재현된 '미국성'">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="th-degree">학위명</label>
-        <input type="text" id="th-degree" placeholder="예) 박사학위논문 / Ph.D. dissertation">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="th-univ">대학교</label>
-        <input type="text" id="th-univ" placeholder="예) 서울대학교 / University of Rochester">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="th-year">출판연도</label>
-        <input type="text" id="th-year" placeholder="예) 2019 / 2014">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="th-lang">언어</label>
-        <select id="th-lang">
-          <option value="ko">국문</option>
-          <option value="en">영문</option>
-        </select>
+      <div class="field-group"><label class="field-label" for="rth-author">저자명</label><input type="text" id="rth-author" placeholder="예) 이은주 / Burditt, Rebecca"></div>
+      <div class="field-group"><label class="field-label" for="rth-title">논문 제목</label><input type="text" id="rth-title" placeholder="예) 20세기 이전 미국 초상화에 재현된 '미국성'"></div>
+      <div class="field-group"><label class="field-label" for="rth-degree">학위명</label><input type="text" id="rth-degree" placeholder="예) 박사학위논문 / Ph.D. dissertation"></div>
+      <div class="field-group"><label class="field-label" for="rth-univ">대학교</label><input type="text" id="rth-univ" placeholder="예) 서울대학교 / University of Rochester"></div>
+      <div class="field-group"><label class="field-label" for="rth-year">출판연도</label><input type="text" id="rth-year" placeholder="예) 2019 / 2014"></div>
+      <div class="field-group"><label class="field-label" for="rth-lang">언어</label>
+        <select id="rth-lang"><option value="ko">국문</option><option value="en">영문</option></select>
       </div>
     </div>
   </div>
 
   <!-- 잡지·신문 -->
-  <div id="fields-newspaper" style="display:none">
+  <div id="ref-fields-newspaper" style="display:none">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="n-author">저자명</label>
-        <input type="text" id="n-author" placeholder="예) 이경성 / Shenker, Jack">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="n-title">기사제목</label>
-        <input type="text" id="n-title" placeholder="예) 미국 현대미술의 의미">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="n-pub">매체명</label>
-        <input type="text" id="n-pub" placeholder="예) 동아일보 / The Guardian Weekly">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="n-date">게재일자</label>
-        <input type="text" id="n-date" placeholder="예) 1957년 4월 17일 / 11-17 October 2013">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="n-pages">페이지 <span>(선택)</span></label>
-        <input type="text" id="n-pages" placeholder="예) 1">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="n-lang">언어</label>
-        <select id="n-lang">
-          <option value="ko">국문</option>
-          <option value="en">영문</option>
-        </select>
+      <div class="field-group"><label class="field-label" for="rn-author">저자명</label><input type="text" id="rn-author" placeholder="예) 이경성 / Shenker, Jack"></div>
+      <div class="field-group"><label class="field-label" for="rn-title">기사 제목</label><input type="text" id="rn-title" placeholder="예) 미국 현대미술의 의미"></div>
+      <div class="field-group"><label class="field-label" for="rn-pub">매체명</label><input type="text" id="rn-pub" placeholder="예) 동아일보 / The Guardian Weekly"></div>
+      <div class="field-group"><label class="field-label" for="rn-date">게재일자</label><input type="text" id="rn-date" placeholder="예) 1957년 4월 17일 / 11-17 October 2013"></div>
+      <div class="field-group"><label class="field-label" for="rn-pages">페이지 <span>(선택)</span></label><input type="text" id="rn-pages" placeholder="예) 1"></div>
+      <div class="field-group"><label class="field-label" for="rn-lang">언어</label>
+        <select id="rn-lang"><option value="ko">국문</option><option value="en">영문</option></select>
       </div>
     </div>
   </div>
 
   <!-- 온라인 자료 -->
-  <div id="fields-online" style="display:none">
+  <div id="ref-fields-online" style="display:none">
     <div class="field-grid">
-      <div class="field-group">
-        <label class="field-label" for="o-author">저자명</label>
-        <input type="text" id="o-author" placeholder="예) Volkmann, Christina and Christian de Cock">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="o-title">문헌제목</label>
-        <input type="text" id="o-title" placeholder="예) Consuming the Bauhaus">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="o-journal">매체·학술지명 <span>(있는 경우)</span></label>
-        <input type="text" id="o-journal" placeholder="예) Consumption Markets and Culture">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="o-vol">권호·연도</label>
-        <input type="text" id="o-vol" placeholder="예) 9 (2006)">
-      </div>
-      <div class="field-group field-full">
-        <label class="field-label" for="o-url">DOI 또는 URL</label>
-        <input type="text" id="o-url" placeholder="예) DOI: 10.1080/... 또는 https://...">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="o-accessed">접속일자</label>
-        <input type="text" id="o-accessed" placeholder="예) 2013년 9월 26일">
-      </div>
+      <div class="field-group"><label class="field-label" for="ro-author">저자명</label><input type="text" id="ro-author" placeholder="예) Volkmann, Christina and Christian de Cock"></div>
+      <div class="field-group"><label class="field-label" for="ro-title">문헌 제목</label><input type="text" id="ro-title" placeholder="예) Consuming the Bauhaus"></div>
+      <div class="field-group"><label class="field-label" for="ro-journal">매체·학술지명 <span>(있는 경우)</span></label><input type="text" id="ro-journal" placeholder="예) Consumption Markets and Culture"></div>
+      <div class="field-group"><label class="field-label" for="ro-vol">권호·연도</label><input type="text" id="ro-vol" placeholder="예) 9 (2006)"></div>
+      <div class="field-group field-full"><label class="field-label" for="ro-url">DOI 또는 URL</label><input type="text" id="ro-url" placeholder="예) DOI: 10.1080/... 또는 https://..."></div>
+      <div class="field-group"><label class="field-label" for="ro-accessed">접속일자</label><input type="text" id="ro-accessed" placeholder="예) 2013년 9월 26일"></div>
     </div>
   </div>
 
-  <button class="convert-btn" onclick="convert()">변환하기</button>
-  <div class="error-msg" id="error-msg" role="alert">
-    <i class="ti ti-alert-circle" aria-hidden="true"></i> 필수 항목을 입력해 주세요.
-  </div>
+  <button class="convert-btn" onclick="convertRef()">변환하기</button>
+  <div class="error-msg" id="ref-error-msg" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i> 필수 항목을 입력해 주세요.</div>
 
-  <div class="result-box" id="result-box" role="region" aria-label="변환 결과">
+  <div class="result-box" id="ref-result-box">
     <div class="result-label">변환 결과 — 서양미술사학회 참고문헌 양식</div>
-    <div class="result-text" id="result-text"></div>
+    <div class="result-text" id="ref-result-text"></div>
     <div class="result-actions">
-      <button class="action-btn" onclick="copyResult()">
-        <i class="ti ti-copy" aria-hidden="true"></i> 복사
-      </button>
-      <button class="action-btn" onclick="clearAll()">
-        <i class="ti ti-refresh" aria-hidden="true"></i> 초기화
-      </button>
+      <button class="action-btn" onclick="copyResult('ref-result-text')"><i class="ti ti-copy" aria-hidden="true"></i> 복사</button>
+      <button class="action-btn" onclick="clearAll('ref')"><i class="ti ti-refresh" aria-hidden="true"></i> 초기화</button>
     </div>
   </div>
 
-  <p class="notice">※ 영문 서명·학술지명은 이탤릭체로 표시됩니다. 실제 원고 작성 시에도 해당 부분을 이탤릭 처리하여 제출하세요. 복잡한 사례는 왼쪽 '양식 보기'에서 상세 규정을 확인하세요.</p>
+  <p class="notice">※ 영문 서명·학술지명은 이탤릭체로 표시됩니다. 실제 원고 작성 시에도 해당 부분을 이탤릭 처리하여 제출하세요.<br><span style="display:inline-block;margin-top:5px;">※ 사이트 오류 개선 요청 : <a href="mailto:yehamee@ewha.ac.kr" style="color:var(--accent);text-decoration:none;">yehamee@ewha.ac.kr</a></span></p>
 </section>
 
-<!-- 단행본 -->
-<section id="panel-monograph" class="panel">
-  <h1 class="format-title">단행본</h1>
-  <p class="format-desc">참고문헌 표기 시 각 정보(저자명, 서명, 출판정보)를 마침표(.)로 구분합니다. 한·중·일 서적은 출판도시를 생략하고, 서구 서적은 도시명: 출판사 순으로 기재합니다.</p>
 
+<!-- ════════════════════════════════════
+     각주 탭 패널들
+════════════════════════════════════ -->
+
+<!-- 각주 변환기 -->
+<section id="panel-fn-converter" class="panel">
+  <h1 class="page-title">각주 생성</h1>
+  <p class="page-sub">정보를 입력하면 서양미술사학회 각주(주석) 양식에 맞게 변환해 드립니다.<br>문헌 유형을 선택한 뒤 알고 있는 정보를 입력하세요.</p>
+
+  <div class="type-tabs" role="tablist">
+    <button class="type-btn active" onclick="selectType(this,'fn','monograph')" role="tab">단행본</button>
+    <button class="type-btn" onclick="selectType(this,'fn','article')" role="tab">학술논문</button>
+    <button class="type-btn" onclick="selectType(this,'fn','chapter')" role="tab">편저 수록 논문</button>
+    <button class="type-btn" onclick="selectType(this,'fn','translation')" role="tab">번역서</button>
+    <button class="type-btn" onclick="selectType(this,'fn','thesis')" role="tab">학위논문</button>
+    <button class="type-btn" onclick="selectType(this,'fn','newspaper')" role="tab">잡지·신문</button>
+    <button class="type-btn" onclick="selectType(this,'fn','online')" role="tab">온라인 자료</button>
+  </div>
+
+  <!-- 각주 단행본 -->
+  <div id="fn-fields-monograph">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="fm-author">저자명</label><input type="text" id="fm-author" placeholder="예) 이은기 / Francis Haskell and Nicholas Penny"></div>
+      <div class="field-group"><label class="field-label" for="fm-title">제목</label><input type="text" id="fm-title" placeholder="예) 권력이 묻고 이미지가 답하다 / Taste and the Antique"></div>
+      <div class="field-group"><label class="field-label" for="fm-city">출판도시 <span>(서구 서적만)</span></label><input type="text" id="fm-city" placeholder="예) New Haven and London"></div>
+      <div class="field-group"><label class="field-label" for="fm-publisher">출판사</label><input type="text" id="fm-publisher" placeholder="예) 아트북스 / Yale University Press"></div>
+      <div class="field-group"><label class="field-label" for="fm-year">출판연도</label><input type="text" id="fm-year" placeholder="예) 2016 / 1981"></div>
+      <div class="field-group"><label class="field-label" for="fm-page">인용 페이지</label><input type="text" id="fm-page" placeholder="예) 119-30 / 45"></div>
+      <div class="field-group"><label class="field-label" for="fm-lang">언어</label>
+        <select id="fm-lang"><option value="ko">한·중·일</option><option value="en">서구 언어</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각주 학술논문 -->
+  <div id="fn-fields-article" style="display:none">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="fa-author">저자명</label><input type="text" id="fa-author" placeholder="예) 송혜영 / Evelyn Lincoln"></div>
+      <div class="field-group"><label class="field-label" for="fa-title">논문 제목</label><input type="text" id="fa-title" placeholder="예) 19세기 프랑스 회화: 반연극성과 관람자"></div>
+      <div class="field-group"><label class="field-label" for="fa-journal">학술지명</label><input type="text" id="fa-journal" placeholder="예) 서양미술사학회논문집 / Art History"></div>
+      <div class="field-group"><label class="field-label" for="fa-vol">권:호</label><input type="text" id="fa-vol" placeholder="예) 20 / 16:1"></div>
+      <div class="field-group"><label class="field-label" for="fa-year">출판연도 <span>(영문: 월 포함 가능)</span></label><input type="text" id="fa-year" placeholder="예) 2003 / March 1993"></div>
+      <div class="field-group"><label class="field-label" for="fa-page">인용 페이지</label><input type="text" id="fa-page" placeholder="예) 210 / 50"></div>
+      <div class="field-group"><label class="field-label" for="fa-lang">언어</label>
+        <select id="fa-lang"><option value="ko">한·중·일</option><option value="en">서구 언어</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각주 편저 수록 논문 -->
+  <div id="fn-fields-chapter" style="display:none">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="fc-author">논문 저자명</label><input type="text" id="fc-author" placeholder="예) 손수연 / Shearer West"></div>
+      <div class="field-group"><label class="field-label" for="fc-title">논문 제목</label><input type="text" id="fc-title" placeholder="예) 지옥의 명상과 오감 / Body Connoisseurship"></div>
+      <div class="field-group"><label class="field-label" for="fc-book">저서 제목</label><input type="text" id="fc-book" placeholder="예) 근세 유럽의 미술사 3 / Notorious Muse"></div>
+      <div class="field-group"><label class="field-label" for="fc-editor">편저자명</label><input type="text" id="fc-editor" placeholder="예) 이한순 엮음 / ed. Robyn Asleson"></div>
+      <div class="field-group"><label class="field-label" for="fc-pub">출판사 <span>(서구: 도시: 출판사)</span></label><input type="text" id="fc-pub" placeholder="예) 미진사 / New Haven and London: Yale University Press"></div>
+      <div class="field-group"><label class="field-label" for="fc-year">출판연도</label><input type="text" id="fc-year" placeholder="예) 2020 / 2003"></div>
+      <div class="field-group"><label class="field-label" for="fc-page">인용 페이지</label><input type="text" id="fc-page" placeholder="예) 25 / 151-70"></div>
+      <div class="field-group"><label class="field-label" for="fc-lang">언어</label>
+        <select id="fc-lang"><option value="ko">한·중·일</option><option value="en">서구 언어</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각주 번역서 -->
+  <div id="fn-fields-translation" style="display:none">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="ft-author">원저자명</label><input type="text" id="ft-author" placeholder="예) 케네스 프램튼 / Erwin Panofsky"></div>
+      <div class="field-group"><label class="field-label" for="ft-title">번역서 제목</label><input type="text" id="ft-title" placeholder="예) 현대 건축: 비판적 역사 / Idea: A Concept in Art Theory"></div>
+      <div class="field-group"><label class="field-label" for="ft-translator">번역자명</label><input type="text" id="ft-translator" placeholder="예) 송미숙 역 / trans. Joseph Peake"></div>
+      <div class="field-group"><label class="field-label" for="ft-pub">출판사 <span>(서구: 도시: 출판사)</span></label><input type="text" id="ft-pub" placeholder="예) 마티 / New York: Harper &amp; Row"></div>
+      <div class="field-group"><label class="field-label" for="ft-year">출판연도</label><input type="text" id="ft-year" placeholder="예) 2017 / 1968"></div>
+      <div class="field-group"><label class="field-label" for="ft-page">인용 페이지</label><input type="text" id="ft-page" placeholder="예) 550 / 56-59"></div>
+      <div class="field-group"><label class="field-label" for="ft-lang">유형</label>
+        <select id="ft-lang"><option value="ko">한국어 번역서</option><option value="en">외국어 번역서</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각주 학위논문 -->
+  <div id="fn-fields-thesis" style="display:none">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="fth-author">저자명</label><input type="text" id="fth-author" placeholder="예) 이미경 / Thomas Crow"></div>
+      <div class="field-group"><label class="field-label" for="fth-title">논문 제목</label><input type="text" id="fth-title" placeholder="예) 아메리칸 르네상스 벽화: 보스턴 공공 도서관 벽화를 중심으로"></div>
+      <div class="field-group"><label class="field-label" for="fth-degree">학위명</label><input type="text" id="fth-degree" placeholder="예) 박사학위논문 / Ph.D. dissertation"></div>
+      <div class="field-group"><label class="field-label" for="fth-univ">대학교</label><input type="text" id="fth-univ" placeholder="예) 숙명여자대학교 / UCLA"></div>
+      <div class="field-group"><label class="field-label" for="fth-year">연도</label><input type="text" id="fth-year" placeholder="예) 2014 / 1978"></div>
+      <div class="field-group"><label class="field-label" for="fth-page">인용 페이지</label><input type="text" id="fth-page" placeholder="예) 175 / 56"></div>
+      <div class="field-group"><label class="field-label" for="fth-lang">언어</label>
+        <select id="fth-lang"><option value="ko">국문</option><option value="en">영문</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각주 잡지·신문 -->
+  <div id="fn-fields-newspaper" style="display:none">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="fn-author">저자명</label><input type="text" id="fn-author" placeholder="예) 이경성 / Jack Shenker"></div>
+      <div class="field-group"><label class="field-label" for="fn-title">기사 제목</label><input type="text" id="fn-title" placeholder="예) 미국 현대미술의 의미"></div>
+      <div class="field-group"><label class="field-label" for="fn-pub">매체명</label><input type="text" id="fn-pub" placeholder="예) 동아일보 / The Guardian Weekly"></div>
+      <div class="field-group"><label class="field-label" for="fn-date">게재일자</label><input type="text" id="fn-date" placeholder="예) 1957년 4월 17일 / 11-17 October 2013"></div>
+      <div class="field-group"><label class="field-label" for="fn-pages">페이지 <span>(선택)</span></label><input type="text" id="fn-pages" placeholder="예) 1"></div>
+      <div class="field-group"><label class="field-label" for="fn-lang2">언어</label>
+        <select id="fn-lang2"><option value="ko">국문</option><option value="en">영문</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각주 온라인 자료 -->
+  <div id="fn-fields-online" style="display:none">
+    <div class="field-grid">
+      <div class="field-group"><label class="field-label" for="fo-author">저자명</label><input type="text" id="fo-author" placeholder="예) Christina Volkmann and Christian de Cock"></div>
+      <div class="field-group"><label class="field-label" for="fo-title">문헌 제목</label><input type="text" id="fo-title" placeholder="예) Consuming the Bauhaus"></div>
+      <div class="field-group"><label class="field-label" for="fo-journal">매체·학술지명 <span>(있는 경우)</span></label><input type="text" id="fo-journal" placeholder="예) Consumption Markets and Culture"></div>
+      <div class="field-group"><label class="field-label" for="fo-vol">권호·연도</label><input type="text" id="fo-vol" placeholder="예) 9 (2006)"></div>
+      <div class="field-group field-full"><label class="field-label" for="fo-url">DOI 또는 URL</label><input type="text" id="fo-url" placeholder="예) DOI: 10.1080/... 또는 https://..."></div>
+      <div class="field-group"><label class="field-label" for="fo-accessed">접속일자</label><input type="text" id="fo-accessed" placeholder="예) 2013년 9월 26일"></div>
+    </div>
+  </div>
+
+  <button class="convert-btn" onclick="convertFn()">변환하기</button>
+  <div class="error-msg" id="fn-error-msg" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i> 필수 항목을 입력해 주세요.</div>
+
+  <div class="result-box" id="fn-result-box">
+    <div class="result-label">변환 결과 — 서양미술사학회 각주 양식</div>
+    <div class="result-text" id="fn-result-text"></div>
+    <div class="result-actions">
+      <button class="action-btn" onclick="copyResult('fn-result-text')"><i class="ti ti-copy" aria-hidden="true"></i> 복사</button>
+      <button class="action-btn" onclick="clearAll('fn')"><i class="ti ti-refresh" aria-hidden="true"></i> 초기화</button>
+    </div>
+  </div>
+
+  <p class="notice">※ 각주는 참고문헌과 구두점·괄호 방식이 다릅니다. 영문 서명은 이탤릭, 논문제목의 쉼표는 따옴표 안에 넣습니다. 재인용 및 앞의 책/앞의 글 표기는 아래 '각주 양식' 패널을 참조하세요.<br><span style="display:inline-block;margin-top:5px;">※ 사이트 오류 개선 요청 : <a href="mailto:yehamee@ewha.ac.kr" style="color:var(--accent);text-decoration:none;">yehamee@ewha.ac.kr</a></span></p>
+</section>
+
+
+<!-- ════════ 참고문헌 양식 패널들 ════════ -->
+
+<section id="panel-ref-monograph" class="panel">
+  <h1 class="format-title">단행본 — 참고문헌</h1>
+  <p class="format-desc">각 정보를 마침표(.)로 구분합니다. 한·중·일 서적은 출판도시 생략, 서구 서적은 도시명: 출판사 순.</p>
   <div class="format-card">
     <div class="format-card-title">한·중·일 단행본</div>
     <div class="format-rule">저자명. 『저서제목』. 출판사, 출판연도.</div>
@@ -762,21 +778,19 @@ html, body {
   </div>
   <div class="format-card">
     <div class="format-card-title">편저자가 있는 경우</div>
-    <div class="format-rule">편저자명 뒤에 <code>편</code> 또는 <code>ed.</code> / <code>eds.</code>(2인 이상) 표기. 편저자가 3인 이상이면 첫 편저자 + <code>et al.</code></div>
-    <div class="format-example">윤난지 엮음. 『페미니즘과 미술: 모더니즘 이후 미술의 화두 3』. 눈빛, 2009.<br>De Duve, Thierry, ed. <em>The Definitively Unfinished Marcel Duchamp</em>. Cambridge: The MIT Press, 1993.<br>Wardrip-Fruin, Noah, and Nick Montfort, eds. <em>The New Media Reader</em>. Cambridge and London: The MIT Press, 2003.</div>
+    <div class="format-rule">편저자명 뒤에 <code>편</code> 또는 <code>ed.</code> / <code>eds.</code>. 3인 이상은 첫 편저자 + <code>et al.</code></div>
+    <div class="format-example">윤난지 엮음. 『페미니즘과 미술』. 눈빛, 2009.<br>De Duve, Thierry, ed. <em>The Definitively Unfinished Marcel Duchamp</em>. Cambridge: The MIT Press, 1993.<br>Sechzer, Jeri A., et al., eds. <em>Women and Mental Health</em>. Baltimore: Johns Hopkins University Press, 1996.</div>
   </div>
   <div class="format-card">
-    <div class="format-card-title">동일 저자의 여러 저술</div>
-    <div class="format-rule">연대순(오래된 순서대로) 나열. 두 번째부터 저자명 대신 <code>―――</code>(삼배선) 사용.</div>
+    <div class="format-card-title">동일 저자 여러 저술</div>
+    <div class="format-rule">연대순 나열. 두 번째부터 저자명 대신 <code>―――</code> 사용.</div>
     <div class="format-example">Panofsky, Erwin. <em>Meaning in the Visual Arts</em>. London: Penguin Books, 1955.<br>―――. <em>Idea: A Concept in Art Theory</em>. New York: Harper &amp; Row, 1968.</div>
   </div>
 </section>
 
-<!-- 학술논문 -->
-<section id="panel-article" class="panel">
-  <h1 class="format-title">학술논문 (정기간행물)</h1>
-  <p class="format-desc">논문일 경우 출판연도 뒤에 전체 페이지 범위를 반드시 명기합니다. 서양 정기간행물 제목은 이탤릭체, 논문제목 첫 글자는 대문자로 표기합니다.</p>
-
+<section id="panel-ref-article" class="panel">
+  <h1 class="format-title">학술논문 — 참고문헌</h1>
+  <p class="format-desc">논문일 경우 출판연도 뒤에 전체 페이지 범위를 반드시 명기합니다.</p>
   <div class="format-card">
     <div class="format-card-title">국내 학술논문</div>
     <div class="format-rule">저자명. 「논문제목」. 『학술지명』 권:호 (출판연도): 페이지.</div>
@@ -789,21 +803,14 @@ html, body {
   </div>
   <div class="format-card">
     <div class="format-card-title">페이지 표기 규칙</div>
-    <div class="format-rule">세 자리 이상 연속 페이지는 앞 자리 숫자 삭제. 십단위가 0인 경우 삭제.</div>
-    <div class="format-example">634-46 &nbsp;(634-646) &nbsp;&nbsp;·&nbsp;&nbsp; 601-3 &nbsp;(601-603) &nbsp;&nbsp;·&nbsp;&nbsp; 207-32 &nbsp;(207-232)</div>
-  </div>
-  <div class="format-card">
-    <div class="format-card-title">신문·잡지 기사 (정기간행물 내)</div>
-    <div class="format-rule">저자명. 「기사제목」. 『매체명』. 게재일자, 섹션·페이지.<br>저자명(성, 이름). "기사제목." <em>매체명</em>. 게재일자, 페이지.</div>
-    <div class="format-example">Marshall, Tyler. "200th Birthday of Grimms Celebrated." <em>Los Angeles Times</em>. 15 March 1985. sec. 1A, 3.</div>
+    <div class="format-rule">세 자리 이상 연속 페이지는 앞 자리 삭제. 십단위가 0이면 삭제.</div>
+    <div class="format-example">634-46 &nbsp;(634-646) &nbsp;·&nbsp; 601-3 &nbsp;(601-603) &nbsp;·&nbsp; 207-32 &nbsp;(207-232)</div>
   </div>
 </section>
 
-<!-- 편저 수록 논문 -->
-<section id="panel-chapter" class="panel">
-  <h1 class="format-title">편저 수록 논문·챕터</h1>
-  <p class="format-desc">편집한 저서에 포함된 논문이나 개별 챕터를 표기할 경우 출판정보 앞에 쪽수를 반드시 명기합니다.</p>
-
+<section id="panel-ref-chapter" class="panel">
+  <h1 class="format-title">편저 수록 논문 — 참고문헌</h1>
+  <p class="format-desc">출판정보 앞에 쪽수를 반드시 명기합니다.</p>
   <div class="format-card">
     <div class="format-card-title">국내 편집서</div>
     <div class="format-rule">저자명. 「논문제목」. 『저서제목』. 편집자명, 페이지. 출판사, 출판연도.</div>
@@ -811,38 +818,28 @@ html, body {
   </div>
   <div class="format-card">
     <div class="format-card-title">외국어 편집서</div>
-    <div class="format-rule">저자명. "논문제목." In <em>저서제목(이탤릭)</em>, ed. 편저자명, 페이지. 도시: 출판사, 연도.</div>
+    <div class="format-rule">저자명. "논문제목." In <em>저서제목</em>, ed. 편저자명, 페이지. 도시: 출판사, 연도.</div>
     <div class="format-example">Bourriaud, Nicolas. "Relational Aesthetics." In <em>Participation</em>, ed. Claire Bishop, 160-71. London: Whitechapel, 2006.</div>
-  </div>
-  <div class="format-card">
-    <div class="format-card-title">편저자가 3인 이상인 경우</div>
-    <div class="format-rule">첫 번째 편저자명 이후 <code>et al., eds.</code>로 표기합니다.</div>
-    <div class="format-example">Sechzer, Jeri A., et al., eds. <em>Women and Mental Health</em>. Baltimore: Johns Hopkins University Press, 1996.</div>
   </div>
 </section>
 
-<!-- 번역서 -->
-<section id="panel-translation" class="panel">
-  <h1 class="format-title">번역서</h1>
-  <p class="format-desc">원저자명 기준으로 가나다순 또는 알파벳순으로 정렬합니다.</p>
-
+<section id="panel-ref-translation" class="panel">
+  <h1 class="format-title">번역서 — 참고문헌</h1>
+  <p class="format-desc">원저자명 기준으로 정렬합니다.</p>
   <div class="format-card">
     <div class="format-card-title">한국어 번역서</div>
     <div class="format-rule">원저자명. 『번역서 제목』. 번역자명 역. 출판사, 출판연도.</div>
-    <div class="format-example">케네스 프램튼. 『현대 건축: 비판적 역사』. 송미숙 역. 마티, 2017.<br>존 핀레이. 『Picasso's World』. 정무정 역. 미술문화, 2013.</div>
+    <div class="format-example">케네스 프램튼. 『현대 건축: 비판적 역사』. 송미숙 역. 마티, 2017.</div>
   </div>
   <div class="format-card">
     <div class="format-card-title">외국어 번역서</div>
     <div class="format-rule">저자명(성, 이름). <em>번역서 제목(이탤릭)</em>, trans. 번역자명. 도시: 출판사, 연도.</div>
-    <div class="format-example">Ranciere, Jacques. <em>Aesthetics and Its Discontents</em>, trans. Steven Corcoran. Cambridge: Polity, 2009.<br>Panofsky, Erwin. <em>Idea: A Concept in Art Theory</em>, trans. Joseph Peake. New York: Harper &amp; Row, 1968.</div>
+    <div class="format-example">Ranciere, Jacques. <em>Aesthetics and Its Discontents</em>, trans. Steven Corcoran. Cambridge: Polity, 2009.</div>
   </div>
 </section>
 
-<!-- 학위논문 -->
-<section id="panel-thesis" class="panel">
-  <h1 class="format-title">학위논문</h1>
-  <p class="format-desc">저자명 기준 가나다순 또는 알파벳순으로 정렬합니다.</p>
-
+<section id="panel-ref-thesis" class="panel">
+  <h1 class="format-title">학위논문 — 참고문헌</h1>
   <div class="format-card">
     <div class="format-card-title">국문 학위논문</div>
     <div class="format-rule">저자명. 「논문제목」. 학위명. 대학교, 출판연도.</div>
@@ -851,15 +848,12 @@ html, body {
   <div class="format-card">
     <div class="format-card-title">영문 학위논문</div>
     <div class="format-rule">저자명(성, 이름). "논문제목." 학위명. 대학, 출판연도.</div>
-    <div class="format-example">Burditt, Rebecca. "Hollywood's 'Commercial Moments': Seeing Difference in the Postwar Era." Ph.D. dissertation. University of Rochester, 2014.<br>Crow, Thomas. "Jacques-Louis David's 'Oath of the Horatii': Painting and Pre-Revolutionary Radicalism." Ph.D. dissertation. UCLA, 1978.</div>
+    <div class="format-example">Burditt, Rebecca. "Hollywood's 'Commercial Moments': Seeing Difference in the Postwar Era." Ph.D. dissertation. University of Rochester, 2014.</div>
   </div>
 </section>
 
-<!-- 잡지·신문 -->
-<section id="panel-newspaper" class="panel">
-  <h1 class="format-title">잡지·신문 기사</h1>
-  <p class="format-desc">단독 항목으로 참고문헌에 기재할 경우 아래 양식을 따릅니다.</p>
-
+<section id="panel-ref-newspaper" class="panel">
+  <h1 class="format-title">잡지·신문 — 참고문헌</h1>
   <div class="format-card">
     <div class="format-card-title">국문 기사</div>
     <div class="format-rule">저자명. 「기사제목」. 『매체명』. 게재일자.</div>
@@ -872,186 +866,383 @@ html, body {
   </div>
 </section>
 
-<!-- 온라인 자료 -->
-<section id="panel-online" class="panel">
-  <h1 class="format-title">온라인 자료</h1>
-  <p class="format-desc">특정 웹사이트를 인용한 경우에만 참고문헌에 기재합니다. DOI가 있으면 DOI를 우선 기재합니다.</p>
-
+<section id="panel-ref-online" class="panel">
+  <h1 class="format-title">온라인 자료 — 참고문헌</h1>
+  <p class="format-desc">특정 웹사이트를 인용한 경우에만 기재합니다. DOI 우선.</p>
   <div class="format-card">
-    <div class="format-card-title">DOI가 있는 온라인 학술자료</div>
+    <div class="format-card-title">DOI가 있는 경우</div>
     <div class="format-rule">저자명. "논문제목." <em>학술지명</em> 권호 (연도), DOI: xxxxxx (접속일자 검색).</div>
     <div class="format-example">Volkmann, Christina and Christian de Cock. "Consuming the Bauhaus." <em>Consumption Markets and Culture</em> 9 (2006), DOI: 10.1080/10253860600633689 (2013년 9월 26일 검색).</div>
   </div>
   <div class="format-card">
-    <div class="format-card-title">웹사이트 자료</div>
-    <div class="format-rule">저자명. "문헌제목." 발행연도. &lt;URL&gt; (접속날짜 검색).</div>
-    <div class="format-example">Schrader, Alvin. "Internet Censorship: Issues for Teacher-Librarians." <em>Teacher Librarian</em> 26:5 (1999): 5. &lt;http://www.library.ualberta.ca/databases/&gt; (2012년 12월 20일 검색).</div>
-  </div>
-  <div class="format-card">
-    <div class="format-card-title">온라인 전시도록 등</div>
-    <div class="format-rule">저자명. 「문헌제목」. 『도록명』. 기관명, 연도. &lt;URL&gt; (접속날짜 검색).</div>
-    <div class="format-example">김병기. 「"산하재전(山河在展)"에 부쳐」. 『김병기 전』도록. 가나화랑, 1990. &lt;http://da-arts.knaa.or.kr/blog/bkkim.do&gt; (2012년 12월 20일 검색).</div>
+    <div class="format-card-title">웹사이트</div>
+    <div class="format-rule">저자명. "문헌제목." <em>매체명</em> 권:호 (연도): 페이지. &lt;URL&gt; (접속날짜 검색).</div>
+    <div class="format-example">Schrader, Alvin. "Internet Censorship: Issues for Teacher-Librarian." <em>Teacher Librarian</em> 26:5 (1999): 5. &lt;http://www.library.ualberta.ca/databases/&gt; (2012년 12월 20일 검색).</div>
   </div>
 </section>
 
-<!-- 아카이브 -->
-<section id="panel-archive" class="panel">
-  <h1 class="format-title">아카이브</h1>
-  <p class="format-desc">각 기관(미술관, 도서관, 대학 등)에서 제시하는 방식을 따릅니다. 별도 안내가 없으면 아래 예시를 참조합니다.</p>
-
+<section id="panel-ref-archive" class="panel">
+  <h1 class="format-title">아카이브 — 참고문헌</h1>
+  <p class="format-desc">각 기관에서 제시하는 방식을 따릅니다. 별도 안내가 없으면 아래 예시를 참조합니다.</p>
   <div class="format-card">
     <div class="format-card-title">아카이브 문서</div>
     <div class="format-rule">자료명 (날짜), 사본/원본, 페이지, 컬렉션명, 권·박스번호, 기관명, 소재지.</div>
     <div class="format-example">Letter from Josef Albers to Milton Rose (September 27, 1948), Copy, page 2, Black Mountain College Papers, Vol. II, Box 41, Western Regional Archives, State Archives of North Carolina, Asheville, North Carolina.</div>
   </div>
-  <div class="format-card">
-    <div class="format-card-title">각주에서의 아카이브 표기</div>
-    <div class="format-rule">참고문헌과 동일한 방식으로 작성합니다. 각 기관의 별도 지침이 있는 경우 그 지침을 우선합니다.</div>
-  </div>
-
-  <p class="notice">※ 아카이브 자료는 참고문헌 목록 작성 양식이 기관마다 다를 수 있으므로, 해당 기관의 인용 지침을 반드시 먼저 확인하세요.</p>
+  <p class="notice">※ 아카이브 자료는 기관마다 양식이 다를 수 있으므로, 해당 기관의 인용 지침을 반드시 먼저 확인하세요.</p>
 </section>
 
-</main>
-</div>
+
+<!-- ════════ 각주 양식 패널들 ════════ -->
+
+<section id="panel-fn-monograph" class="panel">
+  <h1 class="format-title">단행본 — 각주</h1>
+  <p class="format-desc">출판정보는 괄호로 묶고, 정보 사이에 쉼표를 씁니다. 참고문헌과 구두점 방식이 다릅니다.</p>
+  <div class="format-card">
+    <div class="format-card-title">한·중·일 단행본</div>
+    <div class="format-rule">저자명, 『저서제목』(출판사, 출판연도), 페이지.</div>
+    <div class="format-example">이은기, 『권력이 묻고 이미지가 답하다: 미술에서 찾은 정치 코드』(아트북스, 2016), 119-30.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">서구 언어 단행본</div>
+    <div class="format-rule">저자명, <em>저서제목(이탤릭)</em> (출판도시: 출판사, 출판연도), 페이지.</div>
+    <div class="format-example">Francis Haskell and Nicholas Penny, <em>Taste and the Antique</em> (New Haven and London: Yale University Press, 1981), 45.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">재인용 시 약식 표기 <span style="font-weight:400;color:var(--text-muted)">(앞 각주에서 이미 인용한 경우)</span></div>
+    <div class="format-rule">저자명(영문은 성), 부제 삭제한 제목, 페이지. 바로 앞 각주와 동일하면 '앞의 책' 또는 '앞의 글'.</div>
+    <div class="format-example">Panofsky, <em>Idea</em>, 59.<br>송혜영, 「19세기 프랑스 회화」, 210.<br>앞의 글, 218.</div>
+  </div>
+</section>
+
+<section id="panel-fn-article" class="panel">
+  <h1 class="format-title">학술논문 — 각주</h1>
+  <p class="format-desc">영문 논문제목 다음 쉼표(,)는 따옴표(" ") 안에 둡니다.</p>
+  <div class="format-card">
+    <div class="format-card-title">국내 학술논문</div>
+    <div class="format-rule">저자명, 「논문제목」, 『학술지제목』 권호 (출판연도): 페이지.</div>
+    <div class="format-example">송혜영, 「19세기 프랑스 회화: 반연극성과 관람자」, 『서양미술사학회논문집』 20 (2003): 207-32.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">외국어 학술논문</div>
+    <div class="format-rule">저자명, "논문제목(쉼표 따옴표 안)," <em>학술지제목(이탤릭)</em> 권:호 (출간월 연도): 페이지.</div>
+    <div class="format-example">Evelyn Lincoln, "Mantegna's Culture of Line," <em>Art History</em> 16:1 (March 1993): 50.<br>Richard J. Betts, "The American Renaissance: 1876-1971," <em>Winterthur Portfolio</em> 16:1 (Spring 1981): 117.</div>
+  </div>
+</section>
+
+<section id="panel-fn-chapter" class="panel">
+  <h1 class="format-title">편저 수록 논문 — 각주</h1>
+  <div class="format-card">
+    <div class="format-card-title">국내 편집서</div>
+    <div class="format-rule">저자명, 「논문제목」, 『저서제목』, 편집자명 (출판사, 출판연도), 페이지.</div>
+    <div class="format-example">손수연, 「지옥의 명상과 오감: 시몬 말미온의 &lt;톤달의 비전&gt;」, 『근세 유럽의 미술사 3』, 이한순 엮음 (미진사, 2020), 25.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">외국어 편집서</div>
+    <div class="format-rule">저자명, "논문제목," <em>저서제목(이탤릭)</em>, 편집자명 (출판도시: 출판사, 출판연도), 페이지.</div>
+    <div class="format-example">Shearer West, "Body Connoisseurship," in <em>Notorious Muse: The Actress in British Art and Culture 1776-1812</em>, ed. Robyn Asleson (New Haven and London: Yale University Press, 2003), 151-70.</div>
+  </div>
+</section>
+
+<section id="panel-fn-translation" class="panel">
+  <h1 class="format-title">번역서 — 각주</h1>
+  <div class="format-card">
+    <div class="format-card-title">한국어 번역서</div>
+    <div class="format-rule">저자명, 『저서제목』, 번역자명 (출판사, 출판연도), 페이지.</div>
+    <div class="format-example">케네스 프램튼, 『현대 건축: 비판적 역사』, 송미숙 역 (마티, 2017), 550.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">외국어 번역서</div>
+    <div class="format-rule">저자명, <em>저서제목(이탤릭)</em>, trans. 번역자명 (출판도시: 출판사, 출판연도), 페이지.</div>
+    <div class="format-example">Erwin Panofsky, <em>Idea: A Concept in Art Theory</em>, trans. Joseph Peake (New York: Harper &amp; Row, 1968), 56-59.</div>
+  </div>
+</section>
+
+<section id="panel-fn-thesis" class="panel">
+  <h1 class="format-title">학위논문 — 각주</h1>
+  <div class="format-card">
+    <div class="format-card-title">국문 학위논문</div>
+    <div class="format-rule">저자명, 「논문제목」 (학위명, 대학, 연도), 페이지.</div>
+    <div class="format-example">이미경, 「아메리칸 르네상스 벽화: 보스턴 공공 도서관 벽화를 중심으로」 (박사학위논문, 숙명여자대학교, 2014), 175.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">영문 학위논문</div>
+    <div class="format-rule">저자명, "논문제목" (학위명, 대학, 연도), 페이지.</div>
+    <div class="format-example">Thomas Crow, "Jacques-Louis David's 'Oath of the Horatii': Painting and Pre-Revolutionary Radicalism" (Ph.D. dissertation, UCLA, 1978), 56.</div>
+  </div>
+</section>
+
+<section id="panel-fn-newspaper" class="panel">
+  <h1 class="format-title">잡지·신문 — 각주</h1>
+  <div class="format-card">
+    <div class="format-card-title">국문 기사</div>
+    <div class="format-rule">저자명, 「기사제목」, 『매체명』, 게재일자.</div>
+    <div class="format-example">이경성, 「미국 현대미술의 의미」, 『동아일보』, 1957년 4월 17일.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">영문 기사</div>
+    <div class="format-rule">저자명, "기사제목," <em>매체명(이탤릭)</em>, 게재일자, 페이지.</div>
+    <div class="format-example">Jack Shenker, "Despair at the Gates of Europe," <em>The Guardian Weekly</em>, 11-17 October 2013, 1.</div>
+  </div>
+</section>
+
+<section id="panel-fn-online" class="panel">
+  <h1 class="format-title">온라인 자료 — 각주</h1>
+  <div class="format-card">
+    <div class="format-card-title">DOI가 있는 경우</div>
+    <div class="format-rule">저자명, "논문제목," <em>학술지명</em> 권호 (연도), DOI: xxxxxx (접속일자 검색).</div>
+    <div class="format-example">Christina Volkmann and Christian de Cock, "Consuming the Bauhaus," <em>Consumption Markets and Culture</em> 9 (2006), DOI: 10.1080/10253860600633689 (2013년 9월 26일 검색).</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">웹사이트</div>
+    <div class="format-rule">저자명, "기사제목," <em>매체명</em>, 게재일, URL (접속날짜 검색).</div>
+    <div class="format-example">Kate Abbott, "A Brief History of Intolerance in America," <em>Time</em>, 30 August 2010, http://web.ebscohost.com/ehost (2012년 12월 20일 검색).</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-title">재인용</div>
+    <div class="format-rule">원저작 출처, 2차 사료 출처에서 재인용.</div>
+    <div class="format-example">"South Fork of the Platte, June, 1859," <em>Harper's Weekly</em>, 13 August 1859, Gordon Hendricks, "The First Western Journeys of Albert Bierstadt," <em>Art Bulletin</em> 46:3 (September 1964): 335에서 재인용.</div>
+  </div>
+</section>
+
+</div><!-- .content -->
+</div><!-- .main -->
+</div><!-- .app -->
 
 <script>
-let currentType = 'monograph';
+// ── 상태 ──
+let currentRefType = 'monograph';
+let currentFnType  = 'monograph';
+let currentTopTab  = 'ref';
+
+const REF_TYPES = ['monograph','article','chapter','translation','thesis','newspaper','online'];
+const FN_TYPES  = ['monograph','article','chapter','translation','thesis','newspaper','online'];
+
+// 사이드바의 양식 보기 레이블 & 항목을 탭에 맞게 업데이트
+const SIDEBAR_FORMAT_ITEMS = [
+  {panel:'ref-monograph',  fn_panel:'fn-monograph',  icon:'ti-book',           label:'단행본'},
+  {panel:'ref-article',    fn_panel:'fn-article',    icon:'ti-file-text',      label:'학술논문'},
+  {panel:'ref-chapter',    fn_panel:'fn-chapter',    icon:'ti-layout-columns', label:'편저 수록 논문'},
+  {panel:'ref-translation',fn_panel:'fn-translation',icon:'ti-language',       label:'번역서'},
+  {panel:'ref-thesis',     fn_panel:'fn-thesis',     icon:'ti-school',         label:'학위논문'},
+  {panel:'ref-newspaper',  fn_panel:'fn-newspaper',  icon:'ti-news',           label:'잡지·신문'},
+  {panel:'ref-online',     fn_panel:'fn-online',     icon:'ti-world',          label:'온라인 자료'},
+  {panel:'ref-archive',    fn_panel:null,             icon:'ti-archive',        label:'아카이브'},
+];
+
+function switchTopTab(tab) {
+  currentTopTab = tab;
+
+  // 탭 버튼 활성화
+  document.querySelectorAll('.top-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('toptab-' + tab).classList.add('active');
+
+  // 사이드바 레이블 변경
+  document.getElementById('sidebar-format-label').textContent =
+    tab === 'ref' ? '참고문헌 양식' : '각주 양식';
+
+  // 사이드바 양식 링크 업데이트
+  const items = document.querySelectorAll('[data-format-item]');
+  items.forEach((el, i) => {
+    const info = SIDEBAR_FORMAT_ITEMS[i];
+    if (!info) return;
+    const targetPanel = tab === 'ref' ? info.panel : (info.fn_panel || info.panel);
+    el.setAttribute('data-panel', targetPanel);
+    el.onclick = () => showPanel(targetPanel);
+  });
+
+  // 변환기 패널 전환
+  const converterPanel = tab === 'ref' ? 'ref-converter' : 'fn-converter';
+  showPanel(converterPanel);
+}
 
 function showPanel(id) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('visible'));
   document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
   document.getElementById('panel-' + id).classList.add('visible');
-  document.querySelector('[data-panel="' + id + '"]').classList.add('active');
+  const target = document.querySelector('[data-panel="' + id + '"]');
+  if (target) target.classList.add('active');
 }
 
-document.querySelectorAll('.sidebar-item').forEach(item => {
-  item.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      showPanel(item.dataset.panel);
-    }
-  });
-});
-
-function selectType(btn, type) {
-  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+function selectType(btn, prefix, type) {
+  // 해당 prefix의 탭 버튼만 초기화
+  btn.closest('.type-tabs').querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  currentType = type;
-  ['monograph','article','chapter','translation','thesis','newspaper','online'].forEach(t => {
-    const el = document.getElementById('fields-' + t);
-    if (el) el.style.display = t === type ? '' : 'none';
-  });
-  document.getElementById('result-box').style.display = 'none';
-  document.getElementById('error-msg').style.display = 'none';
-}
 
-function v(id) {
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : '';
-}
-
-function it(text) { return '<em>' + text + '</em>'; }
-
-function convert() {
-  const errEl = document.getElementById('error-msg');
-  errEl.style.display = 'none';
-  let result = '';
-  const t = currentType;
-
-  try {
-    if (t === 'monograph') {
-      const author = v('m-author'), title = v('m-title'), pub = v('m-publisher'),
-            year = v('m-year'), city = v('m-city'), lang = v('m-lang');
-      if (!author || !title || !pub || !year) { errEl.style.display = 'flex'; return; }
-      if (lang === 'ko') {
-        result = author + '. 『' + title + '』. ' + pub + ', ' + year + '.';
-      } else {
-        const loc = city ? city + ': ' : '';
-        result = author + '. ' + it(title) + '. ' + loc + pub + ', ' + year + '.';
-      }
-
-    } else if (t === 'article') {
-      const author = v('a-author'), title = v('a-title'), journal = v('a-journal'),
-            vol = v('a-vol'), year = v('a-year'), pages = v('a-pages'), lang = v('a-lang');
-      if (!author || !title || !journal || !year) { errEl.style.display = 'flex'; return; }
-      if (lang === 'ko') {
-        result = author + '. 「' + title + '」. 『' + journal + '』 ' +
-                 (vol ? vol + ' ' : '') + '(' + year + ')' + (pages ? ': ' + pages : '') + '.';
-      } else {
-        result = author + '. "' + title + '." ' + it(journal) + ' ' +
-                 (vol ? vol + ' ' : '') + '(' + year + ')' + (pages ? ': ' + pages : '') + '.';
-      }
-
-    } else if (t === 'chapter') {
-      const author = v('ch-author'), title = v('ch-title'), book = v('ch-book'),
-            editor = v('ch-editor'), pages = v('ch-pages'), pub = v('ch-pub'),
-            year = v('ch-year'), lang = v('ch-lang');
-      if (!author || !title || !book || !year) { errEl.style.display = 'flex'; return; }
-      if (lang === 'ko') {
-        result = author + '. 「' + title + '」. 『' + book + '』. ' +
-                 (editor ? editor + ', ' : '') + (pages ? pages + '. ' : '') + pub + ', ' + year + '.';
-      } else {
-        result = author + '. "' + title + '." In ' + it(book) + ', ' +
-                 (editor ? editor + ', ' : '') + (pages ? pages + '. ' : '') + pub + ', ' + year + '.';
-      }
-
-    } else if (t === 'translation') {
-      const author = v('tr-author'), title = v('tr-title'), translator = v('tr-translator'),
-            pub = v('tr-pub'), year = v('tr-year'), lang = v('tr-lang');
-      if (!author || !title || !year) { errEl.style.display = 'flex'; return; }
-      if (lang === 'ko') {
-        result = author + '. 『' + title + '』. ' +
-                 (translator ? translator + ' 역. ' : '') + pub + ', ' + year + '.';
-      } else {
-        result = author + '. ' + it(title) + ', trans. ' + translator + '. ' + pub + ', ' + year + '.';
-      }
-
-    } else if (t === 'thesis') {
-      const author = v('th-author'), title = v('th-title'), degree = v('th-degree'),
-            univ = v('th-univ'), year = v('th-year'), lang = v('th-lang');
-      if (!author || !title || !year) { errEl.style.display = 'flex'; return; }
-      if (lang === 'ko') {
-        result = author + '. 「' + title + '」. ' +
-                 (degree ? degree + '. ' : '') + (univ ? univ + ', ' : '') + year + '.';
-      } else {
-        result = author + '. "' + title + '." ' +
-                 (degree ? degree + '. ' : '') + (univ ? univ + ', ' : '') + year + '.';
-      }
-
-    } else if (t === 'newspaper') {
-      const author = v('n-author'), title = v('n-title'), pub = v('n-pub'),
-            date = v('n-date'), pages = v('n-pages'), lang = v('n-lang');
-      if (!author || !title || !pub || !date) { errEl.style.display = 'flex'; return; }
-      if (lang === 'ko') {
-        result = author + '. 「' + title + '」. 『' + pub + '』. ' + date + (pages ? ', ' + pages : '') + '.';
-      } else {
-        result = author + '. "' + title + '." ' + it(pub) + '. ' + date + (pages ? ', ' + pages : '') + '.';
-      }
-
-    } else if (t === 'online') {
-      const author = v('o-author'), title = v('o-title'), journal = v('o-journal'),
-            vol = v('o-vol'), url = v('o-url'), accessed = v('o-accessed');
-      if (!title) { errEl.style.display = 'flex'; return; }
-      let r = (author ? author + '. ' : '') + '"' + title + '."';
-      if (journal) r += ' ' + it(journal);
-      if (vol) r += ' ' + vol;
-      if (url) r += ', ' + url;
-      r += accessed ? ' (' + accessed + ' 검색).' : '.';
-      result = r;
-    }
-
-    if (result) {
-      document.getElementById('result-text').innerHTML = result;
-      document.getElementById('result-box').style.display = 'block';
-    }
-  } catch (e) {
-    errEl.style.display = 'flex';
+  if (prefix === 'ref') {
+    currentRefType = type;
+    REF_TYPES.forEach(t => {
+      const el = document.getElementById('ref-fields-' + t);
+      if (el) el.style.display = t === type ? '' : 'none';
+    });
+    document.getElementById('ref-result-box').style.display = 'none';
+    document.getElementById('ref-error-msg').style.display = 'none';
+  } else {
+    currentFnType = type;
+    FN_TYPES.forEach(t => {
+      const el = document.getElementById('fn-fields-' + t);
+      if (el) el.style.display = t === type ? '' : 'none';
+    });
+    document.getElementById('fn-result-box').style.display = 'none';
+    document.getElementById('fn-error-msg').style.display = 'none';
   }
 }
 
-function copyResult() {
-  const text = document.getElementById('result-text').innerText;
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function it(t) { return '<em>' + t + '</em>'; }
+
+// ── 참고문헌 변환 ──
+function convertRef() {
+  const errEl = document.getElementById('ref-error-msg');
+  errEl.style.display = 'none';
+  let result = '';
+  const t = currentRefType;
+
+  if (t === 'monograph') {
+    const author=v('rm-author'), title=v('rm-title'), pub=v('rm-publisher'),
+          year=v('rm-year'), city=v('rm-city'), lang=v('rm-lang');
+    if (!author||!title||!pub||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+'. 『'+title+'』. '+pub+', '+year+'.'
+      : author+'. '+it(title)+'. '+(city?city+': ':'')+pub+', '+year+'.';
+
+  } else if (t === 'article') {
+    const author=v('ra-author'), title=v('ra-title'), journal=v('ra-journal'),
+          vol=v('ra-vol'), year=v('ra-year'), pages=v('ra-pages'), lang=v('ra-lang');
+    if (!author||!title||!journal||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+'. 「'+title+'」. 『'+journal+'』 '+(vol?vol+' ':'')+'('+year+')'+(pages?': '+pages:'')+'. '
+      : author+'. "'+title+'." '+it(journal)+' '+(vol?vol+' ':'')+'('+year+')'+(pages?': '+pages:'')+'.';
+    result = result.trim();
+
+  } else if (t === 'chapter') {
+    const author=v('rc-author'), title=v('rc-title'), book=v('rc-book'),
+          editor=v('rc-editor'), pages=v('rc-pages'), pub=v('rc-pub'),
+          year=v('rc-year'), lang=v('rc-lang');
+    if (!author||!title||!book||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+'. 「'+title+'」. 『'+book+'』. '+(editor?editor+', ':'')+(pages?pages+'. ':'')+pub+', '+year+'.'
+      : author+'. "'+title+'." In '+it(book)+', '+(editor?editor+', ':'')+(pages?pages+'. ':'')+pub+', '+year+'.';
+
+  } else if (t === 'translation') {
+    const author=v('rt-author'), title=v('rt-title'), translator=v('rt-translator'),
+          pub=v('rt-pub'), year=v('rt-year'), lang=v('rt-lang');
+    if (!author||!title||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+'. 『'+title+'』. '+(translator?translator+' 역. ':'')+pub+', '+year+'.'
+      : author+'. '+it(title)+', trans. '+translator+'. '+pub+', '+year+'.';
+
+  } else if (t === 'thesis') {
+    const author=v('rth-author'), title=v('rth-title'), degree=v('rth-degree'),
+          univ=v('rth-univ'), year=v('rth-year'), lang=v('rth-lang');
+    if (!author||!title||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+'. 「'+title+'」. '+(degree?degree+'. ':'')+(univ?univ+', ':'')+year+'.'
+      : author+'. "'+title+'." '+(degree?degree+'. ':'')+(univ?univ+', ':'')+year+'.';
+
+  } else if (t === 'newspaper') {
+    const author=v('rn-author'), title=v('rn-title'), pub=v('rn-pub'),
+          date=v('rn-date'), pages=v('rn-pages'), lang=v('rn-lang');
+    if (!author||!title||!pub||!date){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+'. 「'+title+'」. 『'+pub+'』. '+date+(pages?', '+pages:'')+'.'
+      : author+'. "'+title+'." '+it(pub)+'. '+date+(pages?', '+pages:'')+'.';
+
+  } else if (t === 'online') {
+    const author=v('ro-author'), title=v('ro-title'), journal=v('ro-journal'),
+          vol=v('ro-vol'), url=v('ro-url'), accessed=v('ro-accessed');
+    if (!title){errEl.style.display='flex';return;}
+    let r=(author?author+'. ':'')+'"'+title+'."';
+    if (journal) r+=' '+it(journal);
+    if (vol) r+=' '+vol;
+    if (url) r+=', '+url;
+    r+=accessed?' ('+accessed+' 검색).':'.';
+    result=r;
+  }
+
+  if (result) {
+    document.getElementById('ref-result-text').innerHTML = result;
+    document.getElementById('ref-result-box').style.display = 'block';
+  }
+}
+
+// ── 각주 변환 ──
+function convertFn() {
+  const errEl = document.getElementById('fn-error-msg');
+  errEl.style.display = 'none';
+  let result = '';
+  const t = currentFnType;
+
+  if (t === 'monograph') {
+    const author=v('fm-author'), title=v('fm-title'), pub=v('fm-publisher'),
+          year=v('fm-year'), city=v('fm-city'), page=v('fm-page'), lang=v('fm-lang');
+    if (!author||!title||!pub||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+', 『'+title+'』('+pub+', '+year+')'+(page?', '+page:'')+'.'
+      : author+', '+it(title)+' ('+(city?city+': ':'')+pub+', '+year+')'+(page?', '+page:'')+'.';
+
+  } else if (t === 'article') {
+    const author=v('fa-author'), title=v('fa-title'), journal=v('fa-journal'),
+          vol=v('fa-vol'), year=v('fa-year'), page=v('fa-page'), lang=v('fa-lang');
+    if (!author||!title||!journal||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+', 「'+title+'」, 『'+journal+'』 '+(vol?vol+' ':'')+'('+year+')'+(page?': '+page:'')+'.'
+      : author+', "'+title+'," '+it(journal)+' '+(vol?vol+' ':'')+'('+year+')'+(page?': '+page:'')+'.';
+
+  } else if (t === 'chapter') {
+    const author=v('fc-author'), title=v('fc-title'), book=v('fc-book'),
+          editor=v('fc-editor'), pub=v('fc-pub'), year=v('fc-year'),
+          page=v('fc-page'), lang=v('fc-lang');
+    if (!author||!title||!book||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+', 「'+title+'」, 『'+book+'』, '+(editor?editor+' ':'')+'('+pub+', '+year+')'+(page?', '+page:'')+'.'
+      : author+', "'+title+'," in '+it(book)+', '+(editor?editor+' ':'')+'('+pub+', '+year+')'+(page?', '+page:'')+'.';
+
+  } else if (t === 'translation') {
+    const author=v('ft-author'), title=v('ft-title'), translator=v('ft-translator'),
+          pub=v('ft-pub'), year=v('ft-year'), page=v('ft-page'), lang=v('ft-lang');
+    if (!author||!title||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+', 『'+title+'』, '+(translator?translator+' ':'')+' ('+pub+', '+year+')'+(page?', '+page:'')+'.'
+      : author+', '+it(title)+', trans. '+translator+' ('+pub+', '+year+')'+(page?', '+page:'')+'.';
+
+  } else if (t === 'thesis') {
+    const author=v('fth-author'), title=v('fth-title'), degree=v('fth-degree'),
+          univ=v('fth-univ'), year=v('fth-year'), page=v('fth-page'), lang=v('fth-lang');
+    if (!author||!title||!year){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+', 「'+title+'」 ('+(degree?degree+', ':'')+univ+', '+year+')'+(page?', '+page:'')+'.'
+      : author+', "'+title+'" ('+(degree?degree+', ':'')+univ+', '+year+')'+(page?', '+page:'')+'.';
+
+  } else if (t === 'newspaper') {
+    const author=v('fn-author'), title=v('fn-title'), pub=v('fn-pub'),
+          date=v('fn-date'), pages=v('fn-pages'), lang=v('fn-lang2');
+    if (!author||!title||!pub||!date){errEl.style.display='flex';return;}
+    result = lang==='ko'
+      ? author+', 「'+title+'」, 『'+pub+'』, '+date+(pages?', '+pages:'')+'.'
+      : author+', "'+title+'," '+it(pub)+', '+date+(pages?', '+pages:'')+'.';
+
+  } else if (t === 'online') {
+    const author=v('fo-author'), title=v('fo-title'), journal=v('fo-journal'),
+          vol=v('fo-vol'), url=v('fo-url'), accessed=v('fo-accessed');
+    if (!title){errEl.style.display='flex';return;}
+    let r=(author?author+', ':'')+'"'+title+',"';
+    if (journal) r+=' '+it(journal);
+    if (vol) r+=' '+vol;
+    if (url) r+=', '+url;
+    r+=accessed?' ('+accessed+' 검색)':'.';
+    if (accessed) r+='.';
+    result=r;
+  }
+
+  if (result) {
+    document.getElementById('fn-result-text').innerHTML = result;
+    document.getElementById('fn-result-box').style.display = 'block';
+  }
+}
+
+function copyResult(id) {
+  const text = document.getElementById(id).innerText;
   navigator.clipboard.writeText(text).then(() => {
     const btn = event.currentTarget;
     const orig = btn.innerHTML;
@@ -1060,11 +1251,28 @@ function copyResult() {
   });
 }
 
-function clearAll() {
-  document.querySelectorAll('.main input[type="text"]').forEach(el => el.value = '');
-  document.getElementById('result-box').style.display = 'none';
-  document.getElementById('error-msg').style.display = 'none';
+function clearAll(prefix) {
+  document.querySelectorAll('#panel-' + prefix + '-converter input[type="text"]')
+    .forEach(el => el.value = '');
+  document.getElementById(prefix + '-result-box').style.display = 'none';
+  document.getElementById(prefix + '-error-msg').style.display = 'none';
 }
+
+// 사이드바 data-format-item 속성 부여 및 키보드 접근성
+document.addEventListener('DOMContentLoaded', () => {
+  // 양식 보기 사이드바 항목에 인덱스 마킹
+  const formatItems = document.querySelectorAll('.sidebar-item[data-panel^="ref-"]:not([data-panel="ref-converter"])');
+  formatItems.forEach((el, i) => { el.setAttribute('data-format-item', i); });
+
+  document.querySelectorAll('.sidebar-item').forEach(item => {
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    });
+  });
+});
 </script>
 </body>
 </html>
